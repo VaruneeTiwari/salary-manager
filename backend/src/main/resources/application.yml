@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    # Default: MySQL 8. Override with DB_URL / DB_USER / DB_PASSWORD.
+    # For a zero-install demo run with: SPRING_PROFILES_ACTIVE=h2
+    url: "${DB_URL:jdbc:mysql://localhost:3306/salary_manager?createDatabaseIfNotExist=true&rewriteBatchedStatements=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}"
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # schema is owned by Flyway; Hibernate only verifies it
+  flyway:
+    enabled: true
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        default-page-size: 20
+
+app:
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    count: ${SEED_COUNT:10000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
