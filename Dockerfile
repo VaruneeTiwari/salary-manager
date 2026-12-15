@@ -19,5 +19,9 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/salary-manager-1.0.0.jar app.jar
+# Default to the embedded H2 database (no MySQL needed). Override on a host that has MySQL.
+ENV SPRING_PROFILES_ACTIVE=h2
+# Keep the JVM inside a 512 MB free instance
+ENV JAVA_TOOL_OPTIONS="-Xmx350m"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
